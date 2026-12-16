@@ -1,0 +1,47 @@
+/* ===================== Seguridad y privacidad (versión web) ===================== */
+/* Pantalla de bloqueo: tapa todo hasta que se desbloquea */
+#seg-lock [hidden],.seg-aj [hidden]{display:none!important}
+html.seg-bloqueado body>*:not(#seg-lock){display:none!important}
+html.seg-bloqueado,html.seg-bloqueado body{overflow:hidden}
+html.seg-saliendo body{filter:blur(14px);transition:filter .3s ease}
+#seg-lock{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left)) 24px max(16px,env(safe-area-inset-right));
+  background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--accent,#F2B84B) 14%,transparent),transparent 60%),var(--bg,#0D1222);color:var(--ink,#EDF0F7);overflow-y:auto}
+#seg-lock .seg-card{width:min(420px,100%);background:var(--surface,#151B2E);border:1px solid var(--line,rgba(255,255,255,.1));border-radius:20px;padding:32px 28px 24px;
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.55);text-align:center}
+#seg-lock .seg-logo{width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 16px}
+#seg-lock h1{font-size:24px;line-height:1.15;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+#seg-lock .seg-sub{margin:0 0 22px;color:var(--muted,#9AA4BA);font-size:15px}
+#seg-lock .seg-form{display:grid;gap:10px;text-align:start}
+.seg-l{font-size:14px;font-weight:600;color:var(--ink-2,var(--ink))}
+.seg-fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg-fila .inp{flex:1 1 180px;min-height:44px}
+#seg-lock .seg-entrar{width:100%;min-height:46px;justify-content:center;font-size:16px}
+#seg-lock .seg-ver{min-height:44px;min-width:76px;padding:0 12px;border-radius:var(--r,10px);border:1px solid var(--field,rgba(255,255,255,.18));background:transparent;color:var(--ink,#fff);font:inherit;font-size:14px;cursor:pointer}
+.seg-err{min-height:1.4em;margin:2px 0 0;color:var(--danger,#F07167);font-size:14px}
+#seg-lock .seg-olv-b{margin-top:14px;font-size:14px}
+#seg-lock .seg-olv{margin-top:12px;text-align:start;font-size:14px;color:var(--muted,#9AA4BA);display:grid;gap:10px}
+#seg-lock .seg-olv p{margin:0}
+#seg-lock .seg-pie{margin:20px 0 0;font-size:13px;color:var(--muted,#9AA4BA)}
+#seg-lock :focus-visible{outline:2px solid var(--focus,var(--accent,#F2B84B));outline-offset:2px}
+
+/* Sección en Ajustes */
+.seg-aj{display:grid;gap:10px}
+.seg-aj .seg-fila{margin-top:4px}
+.seg-bloque{display:grid;gap:8px;margin-top:6px;padding:14px;border:1px solid var(--line);border-radius:var(--r-lg,14px);background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.seg-bloque h4{margin:0;font-size:15px}
+.seg-bloque .hint{margin:0}
+.seg-peligro{border-color:color-mix(in srgb,var(--danger) 45%,var(--line))}
+.seg-pf{margin:0}
+.seg-chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}
+.seg-chk input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--accent)}
+.seg-msg{margin:0;min-height:1.3em;font-size:14px;color:var(--muted)}
+.seg-medidor{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.seg-medidor i{display:block;height:100%;width:0;border-radius:inherit;background:var(--danger);transition:width .25s ease,background .25s ease}
+.seg-medidor[data-n="2"] i{background:var(--accent)}
+.seg-medidor[data-n="3"] i,.seg-medidor[data-n="4"] i{background:var(--success)}
+.seg-fuerza{margin:0!important;min-height:1.2em}
+.seg-estado i{background:var(--success)!important;border-radius:50%}
+.seg-aj kbd{font-size:12px;padding:1px 5px;border-radius:5px;border:1px solid currentColor;opacity:.8;margin-inline-start:4px}
+.seg-det{margin-top:4px}
+.seg-nojs{padding:24px;font:16px system-ui}
+@media (prefers-reduced-motion: reduce){html.seg-saliendo body{transition:none}.seg-medidor i{transition:none}}
